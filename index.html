@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Riviera | Restaurant à Nice</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#ffffff;
+  --text:#111;
+  --accent:#0f766e;
+  --muted:#666;
+}
+
+body {
+  margin:0;
+  font-family:Inter;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header {
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+}
+
+header h1 {
+  font-weight:600;
+}
+
+.hero {
+  padding:120px 20px;
+  text-align:center;
+}
+
+.hero h2 {
+  font-size:2.8rem;
+  max-width:700px;
+  margin:auto;
+}
+
+.hero p {
+  margin-top:10px;
+  color:var(--muted);
+}
+
+.btn {
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.section {
+  padding:80px 10%;
+  max-width:1100px;
+  margin:auto;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card {
+  padding:20px;
+  border-radius:12px;
+  border:1px solid #eee;
+}
+
+.card h3 {
+  margin-bottom:10px;
+}
+
+.review {
+  margin-bottom:15px;
+  color:var(--muted);
+}
+
+form {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input {
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+footer {
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Le Riviera</h1>
+  <span>Nice</span>
+</header>
+
+<section class="hero">
+  <h2>Cuisine méditerranéenne moderne au cœur de Nice</h2>
+  <p>Produits frais, ambiance élégante, réservation simple</p>
+  <button class="btn" onclick="scrollToRes()">Réserver</button>
+</section>
+
+<section class="section">
+  <h2>Menu</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Poisson grillé</h3>
+      <p>Accompagné de légumes de saison</p>
+    </div>
+    <div class="card">
+      <h3>Pâtes fraîches</h3>
+      <p>Sauce maison aux herbes</p>
+    </div>
+    <div class="card">
+      <h3>Tiramisu</h3>
+      <p>Recette traditionnelle italienne</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Avis clients</h2>
+  <div class="review">★★★★★ Excellent restaurant</div>
+  <div class="review">★★★★☆ Très bon service</div>
+  <div class="review">★★★★★ Adresse à recommander</div>
+</section>
+
+<section class="section" id="res">
+  <h2>Réserver</h2>
+  <form onsubmit="handle(event)">
+    <input placeholder="Nom" required>
+    <input type="email" placeholder="Email" required>
+    <input type="date" required>
+    <button class="btn">Confirmer</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Le Riviera - Nice
+</footer>
+
+<script>
+function scrollToRes(){
+  document.getElementById('res').scrollIntoView({behavior:'smooth'});
+}
+
+function handle(e){
+  e.preventDefault();
+  alert('Réservation envoyée');
+}
+</script>
+
+</body>
+</html>
